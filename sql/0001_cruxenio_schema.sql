@@ -42,6 +42,17 @@ create table if not exists cruxenio.moves (
   created_at timestamptz not null default now()
 );
 
+create table if not exists cruxenio.move_votes (
+  id uuid primary key default gen_random_uuid(),
+  move_id uuid references cruxenio.moves(id) on delete cascade,
+  session_id text,
+  value integer,
+  created_at timestamptz default now()
+);
+
+create index if not exists idx_cruxenio_move_votes_move_id
+  on cruxenio.move_votes(move_id);
+
 create index if not exists idx_cruxenio_waitlist_signups_created_at
   on cruxenio.waitlist_signups(created_at desc);
 
