@@ -64,6 +64,7 @@ create index if not exists idx_cruxenio_moves_featured
 
 alter table cruxenio.waitlist_signups enable row level security;
 alter table cruxenio.moves enable row level security;
+alter table cruxenio.move_votes enable row level security;
 
 drop policy if exists "public can insert waitlist" on cruxenio.waitlist_signups;
 create policy "public can insert waitlist"
