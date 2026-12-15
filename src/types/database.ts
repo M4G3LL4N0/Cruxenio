@@ -20,19 +20,25 @@ export type Database = {
         Row: {
           id: string;
           move_id: string;
+          session_id: string | null;
           value: number;
+          ip_hash: string | null;
           created_at: string;
         };
         Insert: {
           id?: string;
           move_id: string;
+          session_id?: string | null;
           value: number;
+          ip_hash?: string | null;
           created_at?: string;
         };
         Update: {
           id?: string;
           move_id?: string;
+          session_id?: string | null;
           value?: number;
+          ip_hash?: string | null;
           created_at?: string;
         };
         Relationships: [];

@@ -42,6 +42,17 @@ create table if not exists cruxenio.moves (
   created_at timestamptz not null default now()
 );
 
+create table if not exists cruxenio.move_votes (
+  id uuid primary key default gen_random_uuid(),
+  move_id uuid references cruxenio.moves(id) on delete cascade,
+  session_id text,
+  value integer,
+  created_at timestamptz default now()
+);
+
+create index if not exists idx_cruxenio_move_votes_move_id
+  on cruxenio.move_votes(move_id);
+
 create index if not exists idx_cruxenio_waitlist_signups_created_at
   on cruxenio.waitlist_signups(created_at desc);
 
@@ -53,6 +64,7 @@ create index if not exists idx_cruxenio_moves_featured
 
 alter table cruxenio.waitlist_signups enable row level security;
 alter table cruxenio.moves enable row level security;
+alter table cruxenio.move_votes enable row level security;
 
 drop policy if exists "public can insert waitlist" on cruxenio.waitlist_signups;
 create policy "public can insert waitlist"
